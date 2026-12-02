@@ -14,7 +14,7 @@ import { colors } from "../../constants/theme";
 import { useQueryClient } from "@tanstack/react-query";
 import { useWallet } from "../../hooks/useWallet";
 import { useRecentTransactions } from "../../hooks/useTransactions";
-import { Transaction } from "../../types/wallet.types";
+import { Transaction } from "../../types/transaction.types";
 
 const formatCurrency = (amount: string | number) => {
   return new Intl.NumberFormat("en-NG", {

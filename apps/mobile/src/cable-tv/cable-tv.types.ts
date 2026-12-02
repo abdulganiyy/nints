@@ -6,7 +6,7 @@ export type CableProvider =
 export interface CablePackage {
   plan_code: string;
   display: string;
-  amount: number;
+  amount: string;
   validity?: string;
   provider:string;
 }
@@ -27,6 +27,7 @@ export interface CablePurchaseDto {
   identifier: CableProvider;
   iuc: string;
   plan: string;
+  amount:string;
 }
 
 export interface CablePurchaseResponse {
