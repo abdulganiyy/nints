@@ -103,6 +103,7 @@ export class PeyflexProvider extends VtuProvider {
     return {
       success: response.status === 'SUCCESS',
       reference: response.requestId,
+      customerName: response.customer_name,
       message: response.response_description,
       amount: response.amount,
       charged: response.charged,
@@ -115,6 +116,7 @@ export class PeyflexProvider extends VtuProvider {
 
     return {
       success: response.status === 'SUCCESS',
+      customerName: response.customer_name,
       reference: response.requestId,
       message: response.response_description,
       amount: response.amount,

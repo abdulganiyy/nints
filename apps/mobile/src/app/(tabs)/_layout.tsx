@@ -10,18 +10,18 @@ export default function TabsLayout() {
       tabBarActiveTintColor: colors.green,
       tabBarInactiveTintColor: "#98A49E",
       tabBarLabelStyle: { fontSize: 11, fontWeight: "700", paddingBottom: 3 },
-      tabBarStyle: { height: 64, paddingTop: 8, borderTopColor: colors.border },
+      tabBarStyle: { height: 80, paddingTop: 8, borderTopColor: colors.border },
     }}>
-      <Tabs.Screen name="index" options={{ title: "Home", tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} /> }} />
-      <Tabs.Screen name="transactions" options={{ title: "Activity", tabBarIcon: ({ color, size }) => <Ionicons name="receipt-outline" size={size} color={color} /> }} />
-      <Tabs.Screen name="profile" options={{ title: "Profile", tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} /> }} />
-      <Tabs.Screen name="airtime" options={{ href: null }} />
-      <Tabs.Screen name="data" options={{ href: null }} />
-      <Tabs.Screen name="electricity" options={{ href: null }} />
-      <Tabs.Screen name="cable-tv" options={{ href: null }} />
-      <Tabs.Screen name="service-template" options={{ href: null }} />
-      <Tabs.Screen name="fund-wallet" options={{ href: null }} />
-      <Tabs.Screen name="financing" options={{ href: null }} />
+      <Tabs.Screen name="index" options={{ title: "Home", tabBarIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color as any} /> }} />
+      <Tabs.Screen name="transactions" options={{ title: "Activity", tabBarIcon: ({ color, size }) => <Ionicons name="receipt-outline" size={size} color={color as any} /> }} />
+      <Tabs.Screen name="profile" options={{ title: "Profile", tabBarIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color as any} /> }} />
+      <Tabs.Screen name="airtime" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }} />
+      <Tabs.Screen name="data" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
+      <Tabs.Screen name="electricity" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
+      <Tabs.Screen name="cable-tv" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
+      <Tabs.Screen name="service-template" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
+      <Tabs.Screen name="fund-wallet" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
+      <Tabs.Screen name="financing" options={{ tabBarIcon: () => null, tabBarItemStyle:{display:"none"} }}  />
     </Tabs>
   );
 }
