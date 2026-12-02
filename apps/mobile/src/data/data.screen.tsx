@@ -436,10 +436,11 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
 
-  sheetTitle: {
+    sheetTitle: {
     fontSize: 21,
     fontWeight: "900",
     color: colors.ink,
+    textAlign:"center"
   },
 
   sheetDescription: {
@@ -447,6 +448,8 @@ const styles = StyleSheet.create({
     marginTop: 7,
     marginBottom: 22,
     fontSize: 13,
+    textAlign:"center"
+
   },
 
   details: {

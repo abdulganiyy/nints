@@ -76,7 +76,7 @@ export default function CableTvScreen() {
     ) ?? [];
 
   const selectedPlan = packages.find(
-    (item) => item.plan_code === pendingPurchase?.planCode,
+    (item) => item.plan_code === plan,
   );
 
   const validateSmartcard = () => {
@@ -143,6 +143,7 @@ export default function CableTvScreen() {
         identifier: provider,
         iuc: smartcardNumber,
         plan,
+        amount:selectedPlan!.amount
       },
       {
         onSuccess: (result) => {
@@ -392,8 +393,8 @@ export default function CableTvScreen() {
 
                   <View style={styles.detailRow}>
                     <Text style={styles.detailLabel}>Plan</Text>
-                    <Text style={styles.amountValue}>
-                      {selectedPlan?.plan_code}
+                    <Text style={styles.detailValue}>
+                      {selectedPlan?.display}
                     </Text>
                   </View>
 
