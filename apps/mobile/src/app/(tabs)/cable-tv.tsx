@@ -1,3 +1,1 @@
-import React from "react";
-import ServiceTemplate from "./service-template";
-export default function Screen() { return <ServiceTemplate service="Cable TV" />; }
+export { default } from "../../cable-tv/cable-tv.screen";
