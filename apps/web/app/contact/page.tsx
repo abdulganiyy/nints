@@ -1,4 +1,5 @@
 
+import ContactForm from "./ContactForm";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
@@ -191,151 +192,11 @@ export default function ContactPage() {
                   </h2>
 
                   <p className="mt-3 leading-7 text-slate-600">
-                    Use the fields below to prepare your enquiry. The online
-                    form submission feature is not yet connected.
+                    Complete the form below and our team will get back to you
+                    as soon as possible.
                   </p>
 
-                  <div className="mt-8 space-y-5">
-                    <div>
-                      <label
-                        htmlFor="fullName"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Full Name
-                      </label>
-
-                      <input
-                        id="fullName"
-                        type="text"
-                        placeholder="Enter your full name"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="email"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Email Address
-                      </label>
-
-                      <input
-                        id="email"
-                        type="email"
-                        placeholder="Enter your email address"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="phone"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Phone Number (Optional)
-                      </label>
-
-                      <input
-                        id="phone"
-                        type="tel"
-                        placeholder="Enter your phone number"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="category"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Enquiry Category
-                      </label>
-
-                      <select
-                        id="category"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-500 disabled:cursor-not-allowed"
-                        defaultValue=""
-                      >
-                        <option value="" disabled>
-                          Select an enquiry category
-                        </option>
-                        <option>Account and Registration</option>
-                        <option>Payments and Transactions</option>
-                        <option>Financing and Savings</option>
-                        <option>Security and Fraud Reports</option>
-                        <option>Business and Partnerships</option>
-                        <option>General Enquiry</option>
-                      </select>
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="reference"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Transaction Reference (If Applicable)
-                      </label>
-
-                      <input
-                        id="reference"
-                        type="text"
-                        placeholder="Enter transaction reference"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="subject"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Subject
-                      </label>
-
-                      <input
-                        id="subject"
-                        type="text"
-                        placeholder="Enter message subject"
-                        disabled
-                        className="mt-2 h-12 w-full rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <div>
-                      <label
-                        htmlFor="message"
-                        className="text-sm font-medium text-slate-700"
-                      >
-                        Message
-                      </label>
-
-                      <textarea
-                        id="message"
-                        rows={5}
-                        placeholder="Write your message here..."
-                        disabled
-                        className="mt-2 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600 disabled:cursor-not-allowed"
-                      />
-                    </div>
-
-                    <p className="text-xs leading-5 text-slate-500">
-                      Online message submission will be available once the
-                      contact form is connected to the appropriate service.
-                    </p>
-
-                    <a
-                      href="mailto:info@nintpay.com"
-                      className="inline-flex w-full items-center justify-center rounded-xl bg-emerald-600 px-6 py-3 font-semibold text-white transition hover:bg-emerald-700"
-                    >
-                      Contact Us by Email
-                    </a>
-                  </div>
+                  <ContactForm />
                 </div>
               </div>
             </div>
