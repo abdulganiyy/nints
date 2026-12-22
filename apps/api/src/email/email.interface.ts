@@ -1,5 +1,7 @@
+
 export interface EmailInput {
   to: string;
+  replyTo?: string;
   subject: string;
   template: string;
   context: Record<string, any>;
