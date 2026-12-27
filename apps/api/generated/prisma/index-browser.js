@@ -277,6 +277,196 @@ exports.Prisma.ReferralRewardScalarFieldEnum = {
   paidAt: 'paidAt'
 };
 
+exports.Prisma.CreditProfileScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  score: 'score',
+  riskGrade: 'riskGrade',
+  status: 'status',
+  totalTransactionVolume: 'totalTransactionVolume',
+  transactionCount: 'transactionCount',
+  monthlyTransactionVolume: 'monthlyTransactionVolume',
+  monthlyTransactionCount: 'monthlyTransactionCount',
+  averageTransactionAmount: 'averageTransactionAmount',
+  airtimeSpend: 'airtimeSpend',
+  dataSpend: 'dataSpend',
+  billSpend: 'billSpend',
+  walletInflow: 'walletInflow',
+  walletOutflow: 'walletOutflow',
+  averageWalletBalance: 'averageWalletBalance',
+  accountAgeDays: 'accountAgeDays',
+  successfulTransactionRate: 'successfulTransactionRate',
+  failedTransactionRate: 'failedTransactionRate',
+  repaymentRate: 'repaymentRate',
+  onTimeRepaymentRate: 'onTimeRepaymentRate',
+  lateRepaymentCount: 'lateRepaymentCount',
+  defaultCount: 'defaultCount',
+  lastCalculatedAt: 'lastCalculatedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.CreditFeatureScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  type: 'type',
+  value: 'value',
+  periodStart: 'periodStart',
+  periodEnd: 'periodEnd',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.CreditSnapshotScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  score: 'score',
+  riskGrade: 'riskGrade',
+  totalTransactionVolume: 'totalTransactionVolume',
+  transactionCount: 'transactionCount',
+  averageWalletBalance: 'averageWalletBalance',
+  repaymentRate: 'repaymentRate',
+  defaultCount: 'defaultCount',
+  modelVersion: 'modelVersion',
+  calculatedAt: 'calculatedAt'
+};
+
+exports.Prisma.LendingPartnerScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  type: 'type',
+  status: 'status',
+  apiBaseUrl: 'apiBaseUrl',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LoanApplicationScalarFieldEnum = {
+  id: 'id',
+  borrowerId: 'borrowerId',
+  offerId: 'offerId',
+  partnerId: 'partnerId',
+  invitationId: 'invitationId',
+  source: 'source',
+  visibility: 'visibility',
+  requestedAmount: 'requestedAmount',
+  approvedAmount: 'approvedAmount',
+  currency: 'currency',
+  financingType: 'financingType',
+  purpose: 'purpose',
+  description: 'description',
+  tenureDays: 'tenureDays',
+  creditScore: 'creditScore',
+  riskGrade: 'riskGrade',
+  creditModelVersion: 'creditModelVersion',
+  creditAssessedAt: 'creditAssessedAt',
+  proposedProfit: 'proposedProfit',
+  status: 'status',
+  rejectionReason: 'rejectionReason',
+  submittedAt: 'submittedAt',
+  reviewedAt: 'reviewedAt',
+  expiresAt: 'expiresAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  targetLenderId: 'targetLenderId'
+};
+
+exports.Prisma.LoanScalarFieldEnum = {
+  id: 'id',
+  borrowerId: 'borrowerId',
+  loanApplicationId: 'loanApplicationId',
+  principalAmount: 'principalAmount',
+  profitAmount: 'profitAmount',
+  totalRepayable: 'totalRepayable',
+  currency: 'currency',
+  financingType: 'financingType',
+  tenureDays: 'tenureDays',
+  totalRepaid: 'totalRepaid',
+  status: 'status',
+  agreementUrl: 'agreementUrl',
+  agreementVersion: 'agreementVersion',
+  borrowerAcceptedAt: 'borrowerAcceptedAt',
+  funderAcceptedAt: 'funderAcceptedAt',
+  approvedAt: 'approvedAt',
+  disbursedAt: 'disbursedAt',
+  dueDate: 'dueDate',
+  completedAt: 'completedAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  lendingPartnerId: 'lendingPartnerId',
+  lendingOfferId: 'lendingOfferId'
+};
+
+exports.Prisma.LendingOfferScalarFieldEnum = {
+  id: 'id',
+  lenderId: 'lenderId',
+  title: 'title',
+  description: 'description',
+  financingType: 'financingType',
+  visibility: 'visibility',
+  status: 'status',
+  currency: 'currency',
+  amount: 'amount',
+  minAmount: 'minAmount',
+  maxAmount: 'maxAmount',
+  tenureDays: 'tenureDays',
+  profitAmount: 'profitAmount',
+  expiresAt: 'expiresAt',
+  publishedAt: 'publishedAt',
+  targetApplicationId: 'targetApplicationId',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LendingInvitationScalarFieldEnum = {
+  id: 'id',
+  offerId: 'offerId',
+  lenderId: 'lenderId',
+  applicantId: 'applicantId',
+  status: 'status',
+  message: 'message',
+  expiresAt: 'expiresAt',
+  respondedAt: 'respondedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LoanRepaymentScalarFieldEnum = {
+  id: 'id',
+  loanId: 'loanId',
+  installmentNo: 'installmentNo',
+  principalDue: 'principalDue',
+  profitDue: 'profitDue',
+  totalDue: 'totalDue',
+  amountPaid: 'amountPaid',
+  currency: 'currency',
+  dueDate: 'dueDate',
+  paidAt: 'paidAt',
+  status: 'status',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.LoanRepaymentPaymentScalarFieldEnum = {
+  id: 'id',
+  repaymentId: 'repaymentId',
+  amount: 'amount',
+  currency: 'currency',
+  reference: 'reference',
+  status: 'status',
+  transactionId: 'transactionId',
+  provider: 'provider',
+  providerReference: 'providerReference',
+  paidAt: 'paidAt',
+  metadata: 'metadata',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -405,6 +595,131 @@ exports.ReferralRewardStatus = exports.$Enums.ReferralRewardStatus = {
   CANCELLED: 'CANCELLED'
 };
 
+exports.CreditRiskGrade = exports.$Enums.CreditRiskGrade = {
+  A: 'A',
+  B: 'B',
+  C: 'C',
+  D: 'D',
+  E: 'E',
+  F: 'F'
+};
+
+exports.EligibilityStatus = exports.$Enums.EligibilityStatus = {
+  ELIGIBLE: 'ELIGIBLE',
+  NOT_ELIGIBLE: 'NOT_ELIGIBLE',
+  REVIEW_REQUIRED: 'REVIEW_REQUIRED'
+};
+
+exports.CreditFeatureType = exports.$Enums.CreditFeatureType = {
+  TRANSACTION_VOLUME: 'TRANSACTION_VOLUME',
+  TRANSACTION_FREQUENCY: 'TRANSACTION_FREQUENCY',
+  AIRTIME_SPEND: 'AIRTIME_SPEND',
+  DATA_SPEND: 'DATA_SPEND',
+  BILL_SPEND: 'BILL_SPEND',
+  WALLET_INFLOW: 'WALLET_INFLOW',
+  WALLET_OUTFLOW: 'WALLET_OUTFLOW',
+  AVERAGE_BALANCE: 'AVERAGE_BALANCE',
+  ACCOUNT_AGE: 'ACCOUNT_AGE',
+  REPAYMENT_RATE: 'REPAYMENT_RATE',
+  ON_TIME_REPAYMENT_RATE: 'ON_TIME_REPAYMENT_RATE',
+  LATE_REPAYMENT_COUNT: 'LATE_REPAYMENT_COUNT',
+  DEFAULT_COUNT: 'DEFAULT_COUNT',
+  FAILED_TRANSACTION_RATE: 'FAILED_TRANSACTION_RATE',
+  OTHER: 'OTHER'
+};
+
+exports.LendingProviderType = exports.$Enums.LendingProviderType = {
+  INSTITUTION: 'INSTITUTION',
+  P2P: 'P2P',
+  COMMUNITY: 'COMMUNITY'
+};
+
+exports.LendingPartnerStatus = exports.$Enums.LendingPartnerStatus = {
+  ACTIVE: 'ACTIVE',
+  INACTIVE: 'INACTIVE',
+  SUSPENDED: 'SUSPENDED'
+};
+
+exports.ApplicationSource = exports.$Enums.ApplicationSource = {
+  DIRECT: 'DIRECT',
+  PUBLIC_OFFER: 'PUBLIC_OFFER',
+  PRIVATE_INVITATION: 'PRIVATE_INVITATION',
+  BORROWER_PUBLIC_REQUEST: 'BORROWER_PUBLIC_REQUEST'
+};
+
+exports.ApplicationVisibility = exports.$Enums.ApplicationVisibility = {
+  PRIVATE: 'PRIVATE',
+  VERIFIED_LENDERS: 'VERIFIED_LENDERS'
+};
+
+exports.FinancingType = exports.$Enums.FinancingType = {
+  QARD_HASAN: 'QARD_HASAN',
+  MURABAHA: 'MURABAHA',
+  IJARAH: 'IJARAH',
+  MUSHARAKAH: 'MUSHARAKAH',
+  OTHER: 'OTHER'
+};
+
+exports.LoanApplicationStatus = exports.$Enums.LoanApplicationStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  MORE_INFORMATION_REQUIRED: 'MORE_INFORMATION_REQUIRED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  ACCEPTED: 'ACCEPTED',
+  WITHDRAWN: 'WITHDRAWN',
+  EXPIRED: 'EXPIRED'
+};
+
+exports.LoanStatus = exports.$Enums.LoanStatus = {
+  PENDING_AGREEMENT: 'PENDING_AGREEMENT',
+  PENDING_FUNDING: 'PENDING_FUNDING',
+  ACTIVE: 'ACTIVE',
+  PARTIALLY_REPAID: 'PARTIALLY_REPAID',
+  OVERDUE: 'OVERDUE',
+  RESTRUCTURED: 'RESTRUCTURED',
+  COMPLETED: 'COMPLETED',
+  DEFAULTED: 'DEFAULTED',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.OfferVisibility = exports.$Enums.OfferVisibility = {
+  PRIVATE: 'PRIVATE',
+  PUBLIC: 'PUBLIC'
+};
+
+exports.OfferStatus = exports.$Enums.OfferStatus = {
+  DRAFT: 'DRAFT',
+  PUBLISHED: 'PUBLISHED',
+  PAUSED: 'PAUSED',
+  CLOSED: 'CLOSED',
+  EXPIRED: 'EXPIRED',
+  CANCELLED: 'CANCELLED'
+};
+
+exports.InvitationStatus = exports.$Enums.InvitationStatus = {
+  PENDING: 'PENDING',
+  ACCEPTED: 'ACCEPTED',
+  DECLINED: 'DECLINED',
+  EXPIRED: 'EXPIRED',
+  REVOKED: 'REVOKED'
+};
+
+exports.RepaymentStatus = exports.$Enums.RepaymentStatus = {
+  PENDING: 'PENDING',
+  PARTIAL: 'PARTIAL',
+  PAID: 'PAID',
+  WAIVED: 'WAIVED'
+};
+
+exports.RepaymentPaymentStatus = exports.$Enums.RepaymentPaymentStatus = {
+  PENDING: 'PENDING',
+  SUCCESSFUL: 'SUCCESSFUL',
+  FAILED: 'FAILED',
+  REVERSED: 'REVERSED'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
   Wallet: 'Wallet',
@@ -419,7 +734,17 @@ exports.Prisma.ModelName = {
   Otp: 'Otp',
   ReferralCode: 'ReferralCode',
   Referral: 'Referral',
-  ReferralReward: 'ReferralReward'
+  ReferralReward: 'ReferralReward',
+  CreditProfile: 'CreditProfile',
+  CreditFeature: 'CreditFeature',
+  CreditSnapshot: 'CreditSnapshot',
+  LendingPartner: 'LendingPartner',
+  LoanApplication: 'LoanApplication',
+  Loan: 'Loan',
+  LendingOffer: 'LendingOffer',
+  LendingInvitation: 'LendingInvitation',
+  LoanRepayment: 'LoanRepayment',
+  LoanRepaymentPayment: 'LoanRepaymentPayment'
 };
 
 /**

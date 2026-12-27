@@ -81,7 +81,7 @@ export default function FormBuilder<T extends FieldValues>({
   }, [formValues, onValuesChange, methods.setValue]);
 
   return (
-    <div className="w-full max-w-xl">
+    <div className="w-full">
       <div className="text-center">
         {title && <h1 className="text-4xl font-bold">{title}</h1>}
 
