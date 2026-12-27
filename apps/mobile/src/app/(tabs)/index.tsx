@@ -161,7 +161,7 @@ export default function DashboardScreen() {
             </Text>
 
             <Text style={styles.walletCaption}>
-              {wallet?.virtualAccount.accountNumber
+              {wallet?.virtualAccount?.accountNumber
                 ? `•••• ${wallet.virtualAccount.accountNumber.slice(-4)}`
                 : "WALLET"}
             </Text>

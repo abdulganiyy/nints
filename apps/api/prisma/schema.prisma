@@ -1,23 +1,22 @@
 generator client {
-  provider     = "prisma-client-js"
-  output       = "../generated/prisma"
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
 
-
 model User {
-  id                     String       @id @default(uuid())
-  email                  String       @unique
-  phone                  String?      @unique
-  fullname               String
-  password               String       @unique
+  id       String  @id @default(uuid())
+  email    String  @unique
+  phone    String? @unique
+  fullname String
+  password String
 
-  profileImage           String?
+  profileImage String?
 
-  emailVerified          Boolean      @default(false)
+  emailVerified          Boolean   @default(false)
   emailOtpHash           String?
   emailOtpExpiresAt      DateTime?
   otp                    String?
@@ -25,75 +24,88 @@ model User {
   resetPasswordToken     String?
   resetPasswordExpiresAt DateTime?
 
-  pin           String?
+  pin String?
 
-  status            UserStatus  @default(PENDING_VERIFICATION)
+  status UserStatus @default(PENDING_VERIFICATION)
 
-  phoneVerified     Boolean     @default(false)
+  phoneVerified Boolean @default(false)
 
-  wallet            Wallet?
+  wallet Wallet?
 
-  paystackCustomerId                    String?
+  paystackCustomerId String?
 
-  createdAt              DateTime     @default(now())
-  updatedAt              DateTime     @updatedAt
-  deleted                Boolean      @default(false)
-  deletedAt         DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  deleted   Boolean   @default(false)
+  deletedAt DateTime?
 
+  userRoles UserRole[]
+  otps      Otp[]
 
-  userRoles              UserRole[]
-  otps                   Otp[]
+  referralCode     ReferralCode?
+  referralsGiven   Referral[]       @relation("Referrer")
+  referralReceived Referral?        @relation("ReferredUser")
+  referralRewards  ReferralReward[]
 
-  referralCode      ReferralCode?
-  referralsGiven    Referral[] @relation("Referrer")
-  referralReceived  Referral?  @relation("ReferredUser")
-  referralRewards   ReferralReward[]
+  bankName      String?
+  accountNumber String?
+  accountName   String?
 
-  bankName                    String?
-  accountNumber               String?
-  accountName                 String?
+  creditProfile   CreditProfile?
+  creditSnapshots CreditSnapshot[]
+  creditFeatures  CreditFeature[]
 
+  loanApplications LoanApplication[] @relation("BorrowerApplications")
+  loans            Loan[]            @relation("BorrowerLoans")
+
+  lendingOffers LendingOffer[] @relation("LenderOffers")
+
+  sentLendingInvitations LendingInvitation[] @relation("SentLendingInvitations")
+
+  receivedLendingInvitations LendingInvitation[] @relation("ReceivedLendingInvitations")
+
+  targetedApplications LoanApplication[] @relation("TargetLenderApplications")
 }
 
 model Wallet {
-  id            String        @id @default(cuid())
+  id String @id @default(cuid())
 
-  userId        String        @unique
-  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String @unique
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  balance       Decimal       @default(0) @db.Decimal(18, 2)
-  currency      Currency      @default(NGN)
+  balance  Decimal  @default(0) @db.Decimal(18, 2)
+  currency Currency @default(NGN)
 
-  status        WalletStatus  @default(ACTIVE)
+  status WalletStatus @default(ACTIVE)
 
   virtualAccount VirtualAccount?
 
-  account     Account?
+  account Account?
 
-  createdAt     DateTime      @default(now())
-  updatedAt     DateTime      @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([userId])
 }
 
 model Account {
-  id          String      @id @default(cuid())
+  id String @id @default(cuid())
 
-  code        String      @unique
-  name        String
-  type        AccountType
-  currency    String      @default("NGN")
+  code     String      @unique
+  name     String
+  type     AccountType
+  currency String      @default("NGN")
 
-  balance     Decimal     @default(0) @db.Decimal(18, 2)
+  balance Decimal @default(0) @db.Decimal(18, 2)
 
-  walletId    String?     @unique
+  walletId String? @unique
 
-  wallet      Wallet?     @relation(fields: [walletId], references: [id])
+  wallet Wallet? @relation(fields: [walletId], references: [id])
 
   ledgerEntries LedgerEntry[]
 
-  createdAt   DateTime    @default(now())
-  updatedAt   DateTime    @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([type])
   @@index([walletId])
@@ -108,23 +120,24 @@ enum AccountType {
 }
 
 model Transaction {
-  id          String   @id @default(cuid())
+  id String @id @default(cuid())
 
-  reference   String   @unique
+  reference String @unique
 
-  type        TransactionType
-  status      TransactionStatus
+  type   TransactionType
+  status TransactionStatus
 
-  amount      Decimal  @db.Decimal(18, 2)
-  currency    String   @default("NGN")
+  amount   Decimal @db.Decimal(18, 2)
+  currency String  @default("NGN")
 
   description String?
   metadata    Json?
 
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
-  ledgerEntries LedgerEntry[]
+  ledgerEntries        LedgerEntry[]
+  loanRepaymentPayment LoanRepaymentPayment?
 
   @@index([type])
   @@index([status])
@@ -132,22 +145,22 @@ model Transaction {
 }
 
 model LedgerEntry {
-  id            String   @id @default(cuid())
+  id String @id @default(cuid())
 
   transactionId String
-  accountId      String
+  accountId     String
 
-  amount        Decimal  @db.Decimal(18, 2)
-  direction     LedgerDirection
+  amount    Decimal         @db.Decimal(18, 2)
+  direction LedgerDirection
 
   balanceBefore Decimal? @db.Decimal(18, 2)
   balanceAfter  Decimal? @db.Decimal(18, 2)
 
-  createdAt     DateTime @default(now())
+  createdAt DateTime @default(now())
 
-  transaction   Transaction @relation(fields: [transactionId], references: [id])
+  transaction Transaction @relation(fields: [transactionId], references: [id])
 
-  account        Account @relation(fields: [accountId], references: [id])
+  account Account @relation(fields: [accountId], references: [id])
 
   @@index([accountId, createdAt])
   @@index([transactionId])
@@ -204,27 +217,26 @@ enum LedgerEntryType {
 }
 
 model VirtualAccount {
-  id              String                  @id @default(cuid())
+  id String @id @default(cuid())
 
-  walletId        String                  @unique
-  wallet          Wallet                  @relation(fields: [walletId], references: [id], onDelete: Cascade)
+  walletId String @unique
+  wallet   Wallet @relation(fields: [walletId], references: [id], onDelete: Cascade)
 
-  provider        VirtualAccountProvider
+  provider VirtualAccountProvider
 
-  bankName        String
-  accountNumber   String                  @unique
-  accountName     String
+  bankName      String
+  accountNumber String @unique
+  accountName   String
 
-  status          VirtualAccountStatus    @default(PENDING)
+  status VirtualAccountStatus @default(PENDING)
 
-  createdAt       DateTime                @default(now())
-  updatedAt       DateTime                @updatedAt
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([walletId])
   @@index([provider])
   @@index([accountNumber])
 }
-
 
 model Role {
   id              String           @id @default(uuid())
@@ -262,7 +274,6 @@ model RolePermission {
 
   @@id([roleId, permissionId])
 }
-
 
 enum RoleName {
   SUPER_ADMIN
@@ -311,33 +322,33 @@ enum OtpPurpose {
 }
 
 model Otp {
-  id          String      @id @default(cuid())
+  id String @id @default(cuid())
 
-  userId      String?
-  user        User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId String?
+  user   User?   @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  identifier  String      // email or phone
-  codeHash    String
+  identifier String // email or phone
+  codeHash   String
 
-  purpose     OtpPurpose
+  purpose OtpPurpose
 
-  expiresAt   DateTime
-  verifiedAt  DateTime?
+  expiresAt  DateTime
+  verifiedAt DateTime?
 
-  attempts    Int         @default(0)
+  attempts Int @default(0)
 
-  createdAt   DateTime    @default(now())
+  createdAt DateTime @default(now())
 
   @@index([identifier])
   @@index([purpose])
 }
 
 model ReferralCode {
-  id        String   @id @default(cuid())
-  code      String   @unique
-  userId    String   @unique
+  id     String @id @default(cuid())
+  code   String @unique
+  userId String @unique
 
-  isActive  Boolean  @default(true)
+  isActive Boolean @default(true)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -357,7 +368,7 @@ model Referral {
 
   status ReferralStatus @default(PENDING)
 
-  createdAt DateTime @default(now())
+  createdAt   DateTime  @default(now())
   completedAt DateTime?
 
   referrer     User @relation("Referrer", fields: [referrerId], references: [id])
@@ -385,7 +396,6 @@ model ReferralReward {
 
   /**
    * A unique key for the event that caused this reward.
-   *
    * Example:
    * FIRST_DEPOSIT
    * FIRST_DEPOSIT:transaction-id
@@ -396,7 +406,7 @@ model ReferralReward {
 
   metadata Json?
 
-  createdAt DateTime @default(now())
+  createdAt DateTime  @default(now())
   paidAt    DateTime?
 
   referral Referral @relation(fields: [referralId], references: [id])
@@ -405,6 +415,380 @@ model ReferralReward {
   @@index([referralId])
   @@index([userId])
   @@index([status])
+}
+
+model CreditProfile {
+  id     String @id @default(cuid())
+  userId String @unique
+
+  score     Int?
+  riskGrade CreditRiskGrade?
+
+  status EligibilityStatus @default(REVIEW_REQUIRED)
+
+  totalTransactionVolume Decimal @default(0) @db.Decimal(20, 2)
+  transactionCount       Int     @default(0)
+
+  monthlyTransactionVolume Decimal @default(0) @db.Decimal(20, 2)
+  monthlyTransactionCount  Int     @default(0)
+
+  averageTransactionAmount Decimal @default(0) @db.Decimal(20, 2)
+
+  airtimeSpend Decimal @default(0) @db.Decimal(20, 2)
+  dataSpend    Decimal @default(0) @db.Decimal(20, 2)
+  billSpend    Decimal @default(0) @db.Decimal(20, 2)
+
+  walletInflow  Decimal @default(0) @db.Decimal(20, 2)
+  walletOutflow Decimal @default(0) @db.Decimal(20, 2)
+
+  averageWalletBalance Decimal @default(0) @db.Decimal(20, 2)
+
+  accountAgeDays Int @default(0)
+
+  successfulTransactionRate Decimal @default(0) @db.Decimal(5, 2)
+  failedTransactionRate     Decimal @default(0) @db.Decimal(5, 2)
+
+  repaymentRate       Decimal @default(0) @db.Decimal(5, 2)
+  onTimeRepaymentRate Decimal @default(0) @db.Decimal(5, 2)
+
+  lateRepaymentCount Int @default(0)
+  defaultCount       Int @default(0)
+
+  lastCalculatedAt DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([score])
+  @@index([riskGrade])
+}
+
+model CreditFeature {
+  id     String @id @default(cuid())
+  userId String
+
+  type CreditFeatureType
+
+  value Decimal @db.Decimal(20, 4)
+
+  periodStart DateTime?
+  periodEnd   DateTime?
+
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
+
+model CreditSnapshot {
+  id     String @id @default(cuid())
+  userId String
+
+  score     Int?
+  riskGrade CreditRiskGrade?
+
+  totalTransactionVolume Decimal @db.Decimal(20, 2)
+  transactionCount       Int
+
+  averageWalletBalance Decimal @db.Decimal(20, 2)
+
+  repaymentRate Decimal @db.Decimal(5, 2)
+  defaultCount  Int
+
+  modelVersion String
+
+  calculatedAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([calculatedAt])
+}
+
+model LendingPartner {
+  id String @id @default(cuid())
+
+  name String
+
+  type LendingProviderType
+
+  status LendingPartnerStatus @default(ACTIVE)
+
+  apiBaseUrl String?
+  metadata   Json?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  loanApplications LoanApplication[]
+  loans            Loan[]
+}
+
+model LoanApplication {
+  id String @id @default(cuid())
+
+  borrowerId String
+
+  // Exactly one funding source:
+  // P2P: offerId
+  // Institutional: partnerId
+  offerId   String?
+  partnerId String?
+
+  // Optional invitation associated with a P2P offer
+  invitationId String? @unique
+
+  source     ApplicationSource
+  visibility ApplicationVisibility @default(PRIVATE)
+
+  requestedAmount Decimal  @db.Decimal(20, 2)
+  approvedAmount  Decimal? @db.Decimal(20, 2)
+
+  currency      Currency      @default(NGN)
+  financingType FinancingType
+
+  purpose     String?
+  description String?
+  tenureDays  Int?
+
+  // Credit assessment snapshot
+  creditScore        Int?
+  riskGrade          CreditRiskGrade?
+  creditModelVersion String?
+  creditAssessedAt   DateTime?
+
+  proposedProfit Decimal? @db.Decimal(20, 2)
+
+  status LoanApplicationStatus @default(DRAFT)
+
+  rejectionReason String?
+
+  submittedAt DateTime?
+  reviewedAt  DateTime?
+  expiresAt   DateTime?
+
+  metadata Json?
+
+  borrower User @relation("BorrowerApplications", fields: [borrowerId], references: [id])
+
+  offer LendingOffer? @relation(fields: [offerId], references: [id])
+
+  partner LendingPartner? @relation(fields: [partnerId], references: [id])
+
+  invitation LendingInvitation? @relation(fields: [invitationId], references: [id])
+
+  loan Loan?
+
+  // Lender's response to a borrower's public request
+  lenderOffers LendingOffer[] @relation("ApplicationOffers")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  targetLenderId String?
+  targetLender   User?   @relation("TargetLenderApplications", fields: [targetLenderId], references: [id])
+
+  @@index([borrowerId, status])
+  @@index([offerId, status])
+  @@index([partnerId, status])
+  @@index([visibility, status])
+  @@index([source, status])
+}
+
+model Loan {
+  id String @id @default(cuid())
+
+  borrowerId        String
+  loanApplicationId String @unique
+
+  principalAmount Decimal @db.Decimal(20, 2)
+  profitAmount    Decimal @default(0) @db.Decimal(20, 2)
+  totalRepayable  Decimal @db.Decimal(20, 2)
+
+  currency      Currency      @default(NGN)
+  financingType FinancingType
+
+  tenureDays Int
+
+  totalRepaid Decimal @default(0) @db.Decimal(20, 2)
+
+  status LoanStatus @default(PENDING_AGREEMENT)
+
+  agreementUrl     String?
+  agreementVersion String?
+
+  borrowerAcceptedAt DateTime?
+  funderAcceptedAt   DateTime?
+
+  approvedAt  DateTime?
+  disbursedAt DateTime?
+  dueDate     DateTime?
+  completedAt DateTime?
+
+  metadata Json?
+
+  borrower User @relation("BorrowerLoans", fields: [borrowerId], references: [id])
+
+  application LoanApplication @relation(fields: [loanApplicationId], references: [id])
+
+  repayments LoanRepayment[]
+
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+  lendingPartner   LendingPartner? @relation(fields: [lendingPartnerId], references: [id])
+  lendingPartnerId String?
+  lendingOffer     LendingOffer?   @relation(fields: [lendingOfferId], references: [id])
+  lendingOfferId   String?
+
+  @@index([borrowerId, status])
+  @@index([status, dueDate])
+}
+
+model LendingOffer {
+  id String @id @default(cuid())
+
+  lenderId String
+
+  title       String
+  description String?
+
+  financingType FinancingType
+  visibility    OfferVisibility @default(PRIVATE)
+  status        OfferStatus     @default(DRAFT)
+
+  currency Currency @default(NGN)
+
+  amount    Decimal  @db.Decimal(20, 2)
+  minAmount Decimal? @db.Decimal(20, 2)
+  maxAmount Decimal? @db.Decimal(20, 2)
+
+  tenureDays Int
+
+  // Qard Hasan: zero profit.
+  // Murabaha: agreed profit for the asset sale.
+  profitAmount Decimal @default(0) @db.Decimal(20, 2)
+
+  expiresAt   DateTime?
+  publishedAt DateTime?
+
+  // Optional: lender responding to a specific
+  // borrower's public financing request.
+  targetApplicationId String? @unique
+
+  lender User @relation("LenderOffers", fields: [lenderId], references: [id])
+
+  targetApplication LoanApplication? @relation("ApplicationOffers", fields: [targetApplicationId], references: [id])
+
+  invitations  LendingInvitation[]
+  applications LoanApplication[]
+  loans        Loan[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([lenderId, status])
+  @@index([visibility, status, publishedAt])
+  @@index([expiresAt])
+}
+
+model LendingInvitation {
+  id String @id @default(cuid())
+
+  offerId     String
+  lenderId    String
+  applicantId String
+
+  status      InvitationStatus @default(PENDING)
+  message     String?
+  expiresAt   DateTime?
+  respondedAt DateTime?
+
+  offer LendingOffer @relation(fields: [offerId], references: [id], onDelete: Cascade)
+
+  lender User @relation("SentLendingInvitations", fields: [lenderId], references: [id])
+
+  applicant User @relation("ReceivedLendingInvitations", fields: [applicantId], references: [id])
+
+  application LoanApplication?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([offerId, applicantId])
+  @@index([applicantId, status])
+  @@index([lenderId, status])
+}
+
+model LoanRepayment {
+  id String @id @default(cuid())
+
+  loanId String
+
+  installmentNo Int
+
+  principalDue Decimal @db.Decimal(20, 2)
+  profitDue    Decimal @default(0) @db.Decimal(20, 2)
+  totalDue     Decimal @db.Decimal(20, 2)
+
+  amountPaid Decimal @default(0) @db.Decimal(20, 2)
+
+  currency Currency @default(NGN)
+
+  dueDate DateTime
+  paidAt  DateTime?
+
+  status RepaymentStatus @default(PENDING)
+
+  metadata Json?
+
+  loan Loan @relation(fields: [loanId], references: [id])
+
+  payments LoanRepaymentPayment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([loanId, installmentNo])
+  @@index([loanId, status])
+  @@index([dueDate, status])
+}
+
+model LoanRepaymentPayment {
+  id String @id @default(cuid())
+
+  repaymentId String
+
+  amount   Decimal  @db.Decimal(20, 2)
+  currency Currency @default(NGN)
+
+  reference String @unique
+
+  status RepaymentPaymentStatus @default(PENDING)
+
+  transactionId String? @unique
+
+  provider          String?
+  providerReference String?
+
+  paidAt   DateTime?
+  metadata Json?
+
+  repayment LoanRepayment @relation(fields: [repaymentId], references: [id])
+
+  transaction Transaction? @relation(fields: [transactionId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([provider, providerReference])
+  @@index([repaymentId, status])
 }
 
 enum ReferralStatus {
@@ -426,4 +810,136 @@ enum ReferralRewardStatus {
   PAID
   FAILED
   CANCELLED
+}
+
+enum CreditRiskGrade {
+  A
+  B
+  C
+  D
+  E
+  F
+}
+
+enum CreditFeatureType {
+  TRANSACTION_VOLUME
+  TRANSACTION_FREQUENCY
+  AIRTIME_SPEND
+  DATA_SPEND
+  BILL_SPEND
+  WALLET_INFLOW
+  WALLET_OUTFLOW
+  AVERAGE_BALANCE
+  ACCOUNT_AGE
+  REPAYMENT_RATE
+  ON_TIME_REPAYMENT_RATE
+  LATE_REPAYMENT_COUNT
+  DEFAULT_COUNT
+  FAILED_TRANSACTION_RATE
+  OTHER
+}
+
+enum FinancingType {
+  QARD_HASAN
+  MURABAHA
+  IJARAH
+  MUSHARAKAH
+  OTHER
+}
+
+enum LendingProviderType {
+  INSTITUTION
+  P2P
+  COMMUNITY
+}
+
+enum LendingPartnerStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+enum ApplicationSource {
+  DIRECT
+  PUBLIC_OFFER
+  PRIVATE_INVITATION
+  BORROWER_PUBLIC_REQUEST
+}
+
+enum ApplicationVisibility {
+  PRIVATE
+  VERIFIED_LENDERS
+}
+
+enum OfferVisibility {
+  PRIVATE
+  PUBLIC
+}
+
+enum OfferStatus {
+  DRAFT
+  PUBLISHED
+  PAUSED
+  CLOSED
+  EXPIRED
+  CANCELLED
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  DECLINED
+  EXPIRED
+  REVOKED
+}
+
+enum LoanApplicationStatus {
+  DRAFT
+  SUBMITTED
+  UNDER_REVIEW
+  MORE_INFORMATION_REQUIRED
+  APPROVED
+  REJECTED
+  ACCEPTED
+  WITHDRAWN
+  EXPIRED
+}
+
+enum LoanStatus {
+  PENDING_AGREEMENT
+  PENDING_FUNDING
+  ACTIVE
+  PARTIALLY_REPAID
+  OVERDUE
+  RESTRUCTURED
+  COMPLETED
+  DEFAULTED
+  CANCELLED
+}
+
+enum FundingStatus {
+  PENDING
+  FUNDED
+  FAILED
+  REFUNDED
+}
+
+enum RepaymentStatus {
+  PENDING
+  PARTIAL
+  PAID
+  WAIVED
+}
+
+enum RepaymentPaymentStatus {
+  PENDING
+  SUCCESSFUL
+  FAILED
+  REVERSED
+}
+
+enum EligibilityStatus {
+  ELIGIBLE
+  NOT_ELIGIBLE
+  REVIEW_REQUIRED
 }

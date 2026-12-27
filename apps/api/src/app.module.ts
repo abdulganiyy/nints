@@ -23,6 +23,7 @@ import { DashboardModule } from './dashboard/dashboard.module';
 import { RoleModule } from './role/role.module';
 import { ChartOfAccountsModule } from './accountchart/accountchart.module';
 import { LedgerEntriesModule } from './ledgerentry/ledgerentry.module';
+import { FinancingModule } from './financing/financing.module';
 
 @Module({
   imports: [
@@ -50,6 +51,7 @@ import { LedgerEntriesModule } from './ledgerentry/ledgerentry.module';
     RoleModule,
     ChartOfAccountsModule,
     LedgerEntriesModule,
+    FinancingModule
   ],
   controllers: [AppController],
   providers: [AppService],

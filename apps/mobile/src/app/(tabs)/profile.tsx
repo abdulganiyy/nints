@@ -6,6 +6,8 @@ import { Screen } from "../../components/Screen";
 import { colors } from "../../constants/theme";
 import { tokenStorage } from "../../api/axios";
 import { useAuthContext } from "@/auth/auth.context";
+import { useQueryClient } from '@tanstack/react-query';
+
 
 
 const rows = [
@@ -18,6 +20,9 @@ const rows = [
 
 export default function ProfileScreen() {
 
+  const queryClient = useQueryClient();
+
+
     const {
      user
     } = useAuthContext();
@@ -25,6 +30,8 @@ export default function ProfileScreen() {
   const onLogout = async () => {
      
     try {
+
+      await queryClient.invalidateQueries();
 
       await tokenStorage.clearTokens();
 

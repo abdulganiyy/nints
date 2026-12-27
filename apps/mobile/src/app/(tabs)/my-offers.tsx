@@ -1,0 +1,1 @@
+export { default } from "../../offer/my-offers.screen";
