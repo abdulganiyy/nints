@@ -1,3 +1,4 @@
+
 import { Injectable } from '@nestjs/common';
 import axios from 'axios';
 import { EmailInput, EmailService } from './email.interface';
@@ -10,13 +11,19 @@ export class BrevoProvider implements EmailService {
   constructor(private templateService: TemplateService) {}
 
   async sendEmail(payload: EmailInput) {
-    const html = this.templateService.render(payload.template, payload.context);
+    const html = this.templateService.render(
+      payload.template,
+      payload.context,
+    );
 
     await axios.post(
       this.baseUrl,
       {
         sender: { email: process.env.MAIL_FROM },
         to: [{ email: payload.to }],
+        ...(payload.replyTo && {
+          replyTo: { email: payload.replyTo },
+        }),
         subject: payload.subject,
         htmlContent: html,
       },
