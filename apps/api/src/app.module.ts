@@ -1,3 +1,4 @@
+
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -7,6 +8,7 @@ import { CommonModule } from './common/common.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { ConfigModule } from '@nestjs/config';
 import { EmailModule } from './email/email.module';
+import { ContactModule } from './contact/contact.module';
 import { PaymentModule } from './payment/payment.module';
 import { WalletModule } from './wallet/wallet.module';
 import { VirtualAccountModule } from './virtualaccount/virtualaccount.module';
@@ -34,6 +36,7 @@ import { FinancingModule } from './financing/financing.module';
     AuthModule,
     PrismaModule,
     EmailModule,
+    ContactModule,
     PaymentModule,
     WalletModule,
     VirtualAccountModule,
