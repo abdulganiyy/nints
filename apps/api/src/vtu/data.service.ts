@@ -311,6 +311,8 @@ export class DataService {
           data: {
             status: 'SUCCESS',
 
+            description:"Data bundle purchase completed successfully.",
+
             metadata: {
               phoneNumber,
 
@@ -471,6 +473,8 @@ export class DataService {
         data: {
           status: 'FAILED',
 
+          description:"Data bundle purchase failed. No data was delivered.",
+
           metadata: {
             phoneNumber: params.phoneNumber,
 
@@ -502,6 +506,8 @@ export class DataService {
 
       data: {
         status: 'PENDING',
+
+        description:"Data bundle purchase is being processed.",
 
         metadata: {
           provider: 'peyflex',

@@ -326,6 +326,8 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
           data: {
             status: 'SUCCESS',
 
+            description:"Electricity bill payment completed successfully.",
+
             metadata: {
               phoneNumber: transaction.user.phone,
               identifier,
@@ -464,6 +466,8 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
         data: {
           status: 'FAILED',
 
+          description:"Electricity bill payment failed.",
+
           metadata: {
             phoneNumber: params.phoneNumber,
             network: params.identifier,
@@ -507,6 +511,8 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
       },
       data: {
         status: 'PENDING',
+
+        description:"Electricity bill payment is being processed.",
 
         metadata: {
           provider: 'peyflex',
