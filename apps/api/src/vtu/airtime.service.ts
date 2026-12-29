@@ -310,6 +310,8 @@ export class AirtimeService {
           data: {
             status: 'SUCCESS',
 
+            description:"Airtime purchase completed successfully.",
+
             metadata: {
               phoneNumber,
               network,
@@ -456,6 +458,8 @@ export class AirtimeService {
         data: {
           status: 'FAILED',
 
+          description: "Airtime purchase failed. No airtime was delivered.",
+
           metadata: {
             phoneNumber: params.phoneNumber,
             network: params.network,
@@ -499,6 +503,8 @@ export class AirtimeService {
       },
       data: {
         status: 'PENDING',
+
+        description:"Airtime purchase is being processed.",
 
         metadata: {
           provider: 'peyflex',

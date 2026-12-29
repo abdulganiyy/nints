@@ -312,6 +312,8 @@ export class CableService {
           data: {
             status: 'SUCCESS',
 
+            description:"Cable TV subscription payment completed successfully.",
+
             metadata: {
               phoneNumber: transaction.user.phone!,
               identifier,
@@ -450,6 +452,8 @@ export class CableService {
         data: {
           status: 'FAILED',
 
+          description:"Cable TV subscription payment failed.",
+
           metadata: {
             phoneNumber: params.phoneNumber,
             identifier: params.identifier,
@@ -493,6 +497,8 @@ export class CableService {
       },
       data: {
         status: 'PENDING',
+
+        description:"Cable TV subscription payment is being processed.",
 
         metadata: {
           provider: 'peyflex',
