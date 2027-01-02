@@ -195,11 +195,22 @@ export class AirtimeService {
        * We should refund/reconcile it rather than
        * blindly assuming the purchase failed.
        */
-      await this.handleProviderError({
+      // await this.handleProviderError({
+      //   transactionId: transaction.transaction.id,
+      //   walletId: transaction.walletId,
+      //   accountId: transaction.accountId,
+      //   amount: purchaseAmount,
+      // });
+      await this.refundFailedPurchase({
         transactionId: transaction.transaction.id,
-        walletId: transaction.walletId,
         accountId: transaction.accountId,
+        vtuProviderAccountId: transaction.vtuProviderAccount.id,
+        walletId: transaction.walletId,
         amount: purchaseAmount,
+        phoneNumber,
+        network,
+        providerReference: providerResponse.providerReference,
+        message: providerResponse.message,
       });
 
       throw new InternalServerErrorException(
@@ -310,7 +321,7 @@ export class AirtimeService {
           data: {
             status: 'SUCCESS',
 
-            description:"Airtime purchase completed successfully.",
+            description: 'Airtime purchase completed successfully.',
 
             metadata: {
               phoneNumber,
@@ -458,7 +469,7 @@ export class AirtimeService {
         data: {
           status: 'FAILED',
 
-          description: "Airtime purchase failed. No airtime was delivered.",
+          description: 'Airtime purchase failed. No airtime was delivered.',
 
           metadata: {
             phoneNumber: params.phoneNumber,
@@ -504,7 +515,7 @@ export class AirtimeService {
       data: {
         status: 'PENDING',
 
-        description:"Airtime purchase is being processed.",
+        description: 'Airtime purchase is being processed.',
 
         metadata: {
           provider: 'peyflex',

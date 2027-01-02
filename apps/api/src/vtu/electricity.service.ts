@@ -42,8 +42,7 @@ export class ElectricityService {
      * and create a PENDING transaction.
      */
     const transaction = await this.prisma.$transaction(async (tx) => {
-      
-const serviceFeeRevenueAccount = await tx.account.findFirst({
+      const serviceFeeRevenueAccount = await tx.account.findFirst({
         where: {
           type: 'REVENUE',
           code: '4200',
@@ -133,7 +132,6 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
         },
       });
 
-   
       /**
        * We need the balance AFTER the atomic debit.
        */
@@ -149,7 +147,6 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
 
       const balanceAfter = updatedAccount.balance;
       const balanceBefore = balanceAfter.plus(purchaseAmount);
-
 
       /**
        * Create the transaction as PENDING.
@@ -210,11 +207,22 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
        * We should refund/reconcile it rather than
        * blindly assuming the purchase failed.
        */
-      await this.handleProviderError({
+      // await this.handleProviderError({
+      //   transactionId: transaction.transaction.id,
+      //   walletId: transaction.walletId,
+      //   accountId: transaction.accountId,
+      //   amount: purchaseAmount,
+      // });
+      await this.refundFailedPurchase({
         transactionId: transaction.transaction.id,
-        walletId: transaction.walletId,
         accountId: transaction.accountId,
+        vtuProviderAccountId: transaction.vtuProviderAccount.id,
+        walletId: transaction.walletId,
         amount: purchaseAmount,
+        phoneNumber: transaction.user.phone!,
+        identifier,
+        providerReference: providerResponse.providerReference,
+        message: providerResponse.message,
       });
 
       throw new InternalServerErrorException(
@@ -269,7 +277,6 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
           transaction.serviceFeeRevenueAccount.balance;
 
         const revenueBalanceAfter = revenueBalanceBefore.plus(feeAmount);
-
 
         await tx.ledgerEntry.createMany({
           data: [
@@ -326,7 +333,7 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
           data: {
             status: 'SUCCESS',
 
-            description:"Electricity bill payment completed successfully.",
+            description: 'Electricity bill payment completed successfully.',
 
             metadata: {
               phoneNumber: transaction.user.phone,
@@ -421,7 +428,7 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
       /**
        * Get current account balance.
        */
-    
+
       const account = await tx.account.findUnique({
         where: {
           id: params.accountId,
@@ -466,7 +473,7 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
         data: {
           status: 'FAILED',
 
-          description:"Electricity bill payment failed.",
+          description: 'Electricity bill payment failed.',
 
           metadata: {
             phoneNumber: params.phoneNumber,
@@ -512,7 +519,7 @@ const serviceFeeRevenueAccount = await tx.account.findFirst({
       data: {
         status: 'PENDING',
 
-        description:"Electricity bill payment is being processed.",
+        description: 'Electricity bill payment is being processed.',
 
         metadata: {
           provider: 'peyflex',

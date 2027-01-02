@@ -179,7 +179,7 @@ export class DataService {
      *
      * Call Peyflex OUTSIDE the Prisma transaction.
      */
-    let providerResponse : any;
+    let providerResponse: any;
 
     try {
       providerResponse = await this.vtuProvider.purchaseData({
@@ -199,7 +199,26 @@ export class DataService {
        *
        * Keep transaction PENDING and reconcile it.
        */
-      await this.markProviderUnknown(transaction.transaction.id);
+      // await this.markProviderUnknown(transaction.transaction.id);
+      await this.refundFailedDataPurchase({
+        transactionId: transaction.transaction.id,
+
+        accountId: transaction.accountId,
+
+        vtuProviderAccountId: transaction.vtuProviderAccount.id,
+
+        amount: purchaseAmount,
+
+        phoneNumber,
+
+        network,
+
+        plan_code: planCode,
+
+        providerReference: providerResponse.providerReference,
+
+        message: providerResponse.message,
+      });
 
       throw new InternalServerErrorException(
         'Unable to determine data purchase status',
@@ -277,7 +296,7 @@ export class DataService {
 
               direction: 'CREDIT',
 
-              amount:providerCost,
+              amount: providerCost,
 
               balanceBefore: vtuProviderBalanceBefore,
 
@@ -311,7 +330,7 @@ export class DataService {
           data: {
             status: 'SUCCESS',
 
-            description:"Data bundle purchase completed successfully.",
+            description: 'Data bundle purchase completed successfully.',
 
             metadata: {
               phoneNumber,
@@ -461,7 +480,6 @@ export class DataService {
         },
       });
 
-   
       /**
        * Mark transaction FAILED.
        */
@@ -473,7 +491,7 @@ export class DataService {
         data: {
           status: 'FAILED',
 
-          description:"Data bundle purchase failed. No data was delivered.",
+          description: 'Data bundle purchase failed. No data was delivered.',
 
           metadata: {
             phoneNumber: params.phoneNumber,
@@ -507,7 +525,7 @@ export class DataService {
       data: {
         status: 'PENDING',
 
-        description:"Data bundle purchase is being processed.",
+        description: 'Data bundle purchase is being processed.',
 
         metadata: {
           provider: 'peyflex',

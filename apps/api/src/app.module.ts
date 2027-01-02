@@ -1,4 +1,3 @@
-
 import { Module } from '@nestjs/common';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
@@ -24,12 +23,28 @@ import { RoleModule } from './role/role.module';
 import { ChartOfAccountsModule } from './accountchart/accountchart.module';
 import { LedgerEntriesModule } from './ledgerentry/ledgerentry.module';
 import { FinancingModule } from './financing/financing.module';
+import { LoggerModule } from 'nestjs-pino';
+import { SentryModule } from '@sentry/nestjs/setup';
+import { ObservabilityModule } from './observability/observability.module';
 
 @Module({
   imports: [
+    SentryModule.forRoot(),
     ConfigModule.forRoot({
       isGlobal: true,
       envFilePath: '.env',
+    }),
+    LoggerModule.forRoot({
+      pinoHttp: {
+        level: process.env.NODE_ENV !== 'production' ? 'debug' : 'info',
+        transport:
+          process.env.NODE_ENV !== 'production'
+            ? {
+                target: 'pino-pretty',
+                options: { colorize: true, singleLine: true },
+              }
+            : undefined,
+      },
     }),
     CommonModule,
     UserModule,
@@ -51,7 +66,8 @@ import { FinancingModule } from './financing/financing.module';
     RoleModule,
     ChartOfAccountsModule,
     LedgerEntriesModule,
-    FinancingModule
+    FinancingModule,
+    ObservabilityModule
   ],
   controllers: [AppController],
   providers: [AppService],

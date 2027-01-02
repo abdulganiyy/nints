@@ -197,11 +197,22 @@ export class CableService {
        * We should refund/reconcile it rather than
        * blindly assuming the purchase failed.
        */
-      await this.handleProviderError({
+      // await this.handleProviderError({
+      //   transactionId: transaction.transaction.id,
+      //   walletId: transaction.walletId,
+      //   accountId: transaction.accountId,
+      //   amount: purchaseAmount,
+      // });
+      await this.refundFailedPurchase({
         transactionId: transaction.transaction.id,
-        walletId: transaction.walletId,
         accountId: transaction.accountId,
+        vtuProviderAccountId: transaction.vtuProviderAccount.id,
+        walletId: transaction.walletId,
         amount: purchaseAmount,
+        phoneNumber: transaction.user.phone!,
+        identifier,
+        providerReference: providerResponse.providerReference,
+        message: providerResponse.message,
       });
 
       throw new InternalServerErrorException(
@@ -312,7 +323,8 @@ export class CableService {
           data: {
             status: 'SUCCESS',
 
-            description:"Cable TV subscription payment completed successfully.",
+            description:
+              'Cable TV subscription payment completed successfully.',
 
             metadata: {
               phoneNumber: transaction.user.phone!,
@@ -452,7 +464,7 @@ export class CableService {
         data: {
           status: 'FAILED',
 
-          description:"Cable TV subscription payment failed.",
+          description: 'Cable TV subscription payment failed.',
 
           metadata: {
             phoneNumber: params.phoneNumber,
@@ -498,7 +510,7 @@ export class CableService {
       data: {
         status: 'PENDING',
 
-        description:"Cable TV subscription payment is being processed.",
+        description: 'Cable TV subscription payment is being processed.',
 
         metadata: {
           provider: 'peyflex',
